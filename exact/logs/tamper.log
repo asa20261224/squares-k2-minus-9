@@ -1,0 +1,28 @@
+cover_c9.txt
+  REJECTED last line missing                                              REJECTED: entry missing, negative or too large
+  REJECTED one entry negative                                             REJECTED: entry missing, negative or too large
+  REJECTED one density above 16                                           REJECTED: entry missing, negative or too large
+  REJECTED scale halved in the header                                     REJECTED: centre
+  REJECTED number of rows changed in the header                           REJECTED: block order
+  REJECTED diagonal symmetry broken in block (1,1)                        REJECTED: diagonal symmetry
+  REJECTED mirror symmetry broken in the strip                            REJECTED: mirror symmetry
+  REJECTED row equality broken by 2 units                                 REJECTED: K^2 - mass depends on K
+  REJECTED density of the middle raised by 1 unit                         REJECTED: mirror symmetry
+  REJECTED line on the wall                                               REJECTED: mirror symmetry of lines
+  REJECTED last column before the strip below the strip                   REJECTED: last cell column before the strip (area)
+  REJECTED area tables of the blocks (3,1) and (4,1) exchanged            REJECTED: open box
+  REJECTED largest density of block (1,0) lowered by 1 percent            REJECTED: open box
+  REJECTED largest density of block (5,4) lowered by 1 percent            REJECTED: open box
+  REJECTED largest density of the line x = 1 lowered by 1 percent         REJECTED: open box
+cover_k34.txt
+  REJECTED last line missing                                              REJECTED: entry missing, negative or too large
+  REJECTED one entry negative                                             REJECTED: entry missing, negative or too large
+  REJECTED one density above 16                                           REJECTED: entry missing, negative or too large
+  REJECTED scale halved in the header                                     REJECTED: total mass is not below K^2
+  REJECTED side changed in the header                                     REJECTED: diagonal symmetry
+  REJECTED diagonal symmetry broken                                       REJECTED: diagonal symmetry
+  REJECTED largest density of block (1,0) lowered by 1 percent            REJECTED: open box
+  REJECTED largest density of block (4,3) lowered by 1 percent            REJECTED: open box
+  REJECTED two rows of the area table exchanged                           REJECTED: diagonal symmetry
+  REJECTED largest density of the line x = 1 lowered by 1 percent         REJECTED: open box
+all damaged certificates were rejected

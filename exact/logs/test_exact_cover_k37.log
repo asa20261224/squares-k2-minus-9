@@ -1,0 +1,3 @@
+K^2 - total mass = 5568150503424 / 618475290624 = 9.003028233846028..., so c = 9
+part 1: 5000 random boxes, violations 0, smallest (exact value - bound) = 16417.6 ticks, 1974 s
+part 2: 5004 accepted boxes, violations 0, smallest (exact value - bound) = 266313103851.3 ticks, 2776 s

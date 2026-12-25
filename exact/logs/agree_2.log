@@ -1,0 +1,15 @@
+cover_k34.txt
+  largest density of block (1,0) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 1,0            same verdict  (REJECTED: open box, 3 s)
+  largest density of block (4,3) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 4,3            same verdict  (REJECTED: open box, 115 s)
+  largest density of block (16,0) lowered by 1 percent               C: REJECTED Lean: REJECTED: search at 16,0           same verdict  (REJECTED: open box, 103 s)
+  largest density of the line x = 1 lowered by 1 percent             C: REJECTED Lean: REJECTED: search at 0,0            same verdict  (REJECTED: open box, 0 s)
+  one density raised by 1 (total mass)                               C: REJECTED Lean: REJECTED: total mass               same verdict  (total mass, 246 s)
+  harmless: one density raised by 1 unit                             C: ACCEPTED Lean: ACCEPTED                           same verdict  (ACCEPTED: columns 0 to 0 of the start blocks (test program, , 319 s)
+cover_k35.txt
+  largest density of block (1,0) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 1,0            same verdict  (REJECTED: open box, 4 s)
+  largest density of block (4,3) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 4,3            same verdict  (REJECTED: open box, 129 s)
+  largest density of block (16,0) lowered by 1 percent               C: REJECTED Lean: REJECTED: search at 16,0           same verdict  (REJECTED: open box, 126 s)
+  largest density of the line x = 1 lowered by 1 percent             C: REJECTED Lean: REJECTED: search at 0,0            same verdict  (REJECTED: open box, 1 s)
+  one density raised by 1 (total mass)                               C: REJECTED Lean: REJECTED: total mass               same verdict  (total mass, 1176 s)
+  harmless: one density raised by 1 unit                             C: ACCEPTED Lean: ACCEPTED                           same verdict  (ACCEPTED: columns 0 to 0 of the start blocks (test program, , 322 s)
+12 changed certificates, 10 rejected by the C program, same verdict in 12 cases

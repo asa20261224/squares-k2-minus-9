@@ -1,0 +1,5 @@
+K^2 - total mass = 5568134774784 / 618475290624 = 9.003002802530924..., so c = 9
+strip rows exact, (C1)-(C4) hold in every row; edge lemma used for tilt and offset up to 2^-15 ... 2^-14, depending on the row
+part 1: 5000 random boxes, violations 0, smallest (exact value - bound) = 16388.0 ticks, 1425 s
+part 2: 5003 accepted boxes, violations 0, smallest (exact value - bound) = 175923718383.8 ticks, 1290 s
+part 3: 5000 squares in the region of the edge lemma, none below 1; smallest value 0.0 ticks, 275 s

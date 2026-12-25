@@ -1,0 +1,12 @@
+cover_c9.txt
+  largest density of block (1,0) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 1,0            same verdict  (REJECTED: open box, 3 s)
+  largest density of block (3,2) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 3,2            same verdict  (REJECTED: open box, 80 s)
+  largest density of block (7,5) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 7,5            same verdict  (REJECTED: open box, 258 s)
+  largest density of block (12,1) lowered by 1 percent               C: REJECTED Lean: REJECTED: search at 12,1           same verdict  (REJECTED: open box, 177 s)
+  largest density of the line x = 1 lowered by 1 percent             C: REJECTED Lean: REJECTED: search at 0,0            same verdict  (REJECTED: open box, 1 s)
+  area tables of the blocks (4,1) and (5,1) exchanged                C: REJECTED Lean: REJECTED: search at 4,0            same verdict  (REJECTED: open box, 6 s)
+  one density of block (2,1) raised by 0.5                           C: REJECTED Lean: REJECTED: total mass               same verdict  (total mass, 517 s)
+  two densities of the strip raised by 1 unit (row equality)         C: REJECTED Lean: REJECTED: total mass               same verdict  (REJECTED: K^2 - mass depends on K, 1 s)
+  density of the middle raised by 1 unit in one cell pair            C: REJECTED Lean: REJECTED: tables                   same verdict  (REJECTED: mirror symmetry, 0 s)
+  harmless: one density of block (2,1) raised by 1 unit              C: ACCEPTED Lean: ACCEPTED                           same verdict  (ACCEPTED: columns 0 to 0 of the start blocks (test program, , 1381 s)
+10 changed certificates, 9 rejected by the C program, same verdict in 10 cases
