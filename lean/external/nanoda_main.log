@@ -1,0 +1,561 @@
+def SqCover.unitSquare (c : Prod Real Real) (θ : Real) : Set (Prod Real Real) :=
+  Set.ofPred
+    (fun (q : Prod Real Real) =>
+    And
+      (LE.le
+        (abs
+          (HAdd.hAdd (HMul.hMul (HSub.hSub (Prod.fst q) (Prod.fst c)) (Real.cos θ))
+            (HMul.hMul (HSub.hSub (Prod.snd q) (Prod.snd c)) (Real.sin θ))))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+      (LE.le
+        (abs
+          (HSub.hSub (HMul.hMul (HSub.hSub (Prod.snd q) (Prod.snd c)) (Real.cos θ))
+            (HMul.hMul (HSub.hSub (Prod.fst q) (Prod.fst c)) (Real.sin θ))))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+
+def SqCover.Packs (n : Nat) (a._@._internal._hyg.0 : Real) : Prop :=
+  Exists
+    (fun (c : Fin n → Prod Real Real) =>
+    Exists
+      (fun (θ : Fin n → Real) =>
+      And
+        (forall (i : Fin n),
+        LE.le (SqCover.unitSquare (c i) (θ i))
+          (SProd.sprod (Set.Icc (OfNat.ofNat 0) a._@._internal._hyg.0) (Set.Icc (OfNat.ofNat 0) a._@._internal._hyg.0)))
+        (forall (i j : Fin n),
+        Ne i j → Disjoint (interior (SqCover.unitSquare (c i) (θ i))) (interior (SqCover.unitSquare (c j) (θ j))))))
+
+def SqCover.side (a._@._internal._hyg.0 : Nat) : Real :=
+  InfSet.sInf (Set.ofPred (fun (L : Real) => SqCover.Packs a._@._internal._hyg.0 L))
+
+theorem SqCover.main (k : Nat) (hk : LE.le (OfNat.ofNat 34) k) :
+  IsLeast (Set.ofPred (fun (S : Real) => SqCover.Packs (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 9)) S))
+    (Nat.cast k) :=
+  _
+
+theorem SqCover.main_range :
+  forall {k n : Nat},
+  LE.le (OfNat.ofNat 34) k → LE.le (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 9)) n → LE.le n
+      (HPow.hPow k (OfNat.ofNat 2)) →
+  IsLeast (Set.ofPred (fun (L : Real) => SqCover.Packs n L)) (Nat.cast k) :=
+  _
+
+theorem SqCover.side_eq :
+  forall {k n : Nat},
+  LE.le (OfNat.ofNat 34) k → LE.le (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 9)) n → LE.le n
+      (HPow.hPow k (OfNat.ofNat 2)) →
+  Eq (SqCover.side n) (Nat.cast k) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom SqCover.side34._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.Tab.K SqCover.T34) (OfNat.ofNat 34))) Bool.true
+
+axiom SqCover.tab34._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.tabOK SqCover.T34) Bool.true)) Bool.true
+
+axiom SqCover.lin34._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.linOK SqCover.T34) Bool.true)) Bool.true
+
+axiom SqCover.mass34._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.massOK SqCover.T34 (OfNat.ofNat 1147)) Bool.true)) Bool.true
+
+axiom SqCover.row34_0._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 0)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_1._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 1)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_2._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 2)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_3._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 3)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_4._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 4)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_5._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 5)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_6._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 6)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_7._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 7)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_8._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 8)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_9._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 9)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_10._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 10)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_11._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 11)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_12._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 12)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_13._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 13)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_14._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 14)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_15._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 15)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_16._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 16)) Bool.true))
+    Bool.true
+
+axiom SqCover.row34_17._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T34 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 17)) Bool.true))
+    Bool.true
+
+axiom SqCover.side35._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.Tab.K SqCover.T35) (OfNat.ofNat 35))) Bool.true
+
+axiom SqCover.tab35._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.tabOK SqCover.T35) Bool.true)) Bool.true
+
+axiom SqCover.lin35._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.linOK SqCover.T35) Bool.true)) Bool.true
+
+axiom SqCover.mass35._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.massOK SqCover.T35 (OfNat.ofNat 1216)) Bool.true)) Bool.true
+
+axiom SqCover.row35_0._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 0)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_1._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 1)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_2._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 2)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_3._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 3)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_4._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 4)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_5._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 5)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_6._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 6)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_7._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 7)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_8._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 8)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_9._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 9)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_10._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 10)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_11._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 11)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_12._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 12)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_13._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 13)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_14._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 14)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_15._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 15)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_16._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 16)) Bool.true))
+    Bool.true
+
+axiom SqCover.row35_17._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T35 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 17)) Bool.true))
+    Bool.true
+
+axiom SqCover.side36._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.Tab.K SqCover.T36) (OfNat.ofNat 36))) Bool.true
+
+axiom SqCover.tab36._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.tabOK SqCover.T36) Bool.true)) Bool.true
+
+axiom SqCover.lin36._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.linOK SqCover.T36) Bool.true)) Bool.true
+
+axiom SqCover.mass36._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.massOK SqCover.T36 (OfNat.ofNat 1287)) Bool.true)) Bool.true
+
+axiom SqCover.row36_0._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 0)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_1._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 1)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_2._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 2)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_3._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 3)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_4._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 4)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_5._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 5)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_6._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 6)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_7._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 7)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_8._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 8)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_9._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 9)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_10._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 10)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_11._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 11)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_12._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 12)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_13._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 13)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_14._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 14)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_15._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 15)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_16._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 16)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_17._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 17)) Bool.true))
+    Bool.true
+
+axiom SqCover.row36_18._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T36 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 18)) Bool.true))
+    Bool.true
+
+axiom SqCover.side37._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.Tab.K SqCover.T37) (OfNat.ofNat 37))) Bool.true
+
+axiom SqCover.tab37._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.tabOK SqCover.T37) Bool.true)) Bool.true
+
+axiom SqCover.lin37._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.linOK SqCover.T37) Bool.true)) Bool.true
+
+axiom SqCover.mass37._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.massOK SqCover.T37 (OfNat.ofNat 1360)) Bool.true)) Bool.true
+
+axiom SqCover.row37_0._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 0)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_1._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 1)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_2._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 2)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_3._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 3)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_4._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 4)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_5._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 5)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_6._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 6)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_7._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 7)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_8._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 8)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_9._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 9)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_10._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 10)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_11._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 11)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_12._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 12)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_13._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 13)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_14._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 14)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_15._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 15)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_16._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 16)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_17._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 17)) Bool.true))
+    Bool.true
+
+axiom SqCover.row37_18._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.checkRow SqCover.T37 SqCover.noSkip (OfNat.ofNat 200) (OfNat.ofNat 18)) Bool.true))
+    Bool.true
+
+axiom SqCover.tab39._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.tabOK SqCover.T39) Bool.true)) Bool.true
+
+axiom SqCover.lin39._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.linOK SqCover.T39) Bool.true)) Bool.true
+
+axiom SqCover.per39._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.perOK SqCover.T39 (OfNat.ofNat 18)) Bool.true)) Bool.true
+
+axiom SqCover.mid39._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.midOK SqCover.T39 (OfNat.ofNat 18)) Bool.true)) Bool.true
+
+axiom SqCover.tot39._native.native_decide.ax_1_1 :
+  Eq (Decidable.decide (Eq (SqCover.totOK SqCover.T39 (OfNat.ofNat 18) (OfNat.ofNat 9)) Bool.true)) Bool.true
+
+axiom SqCover.near39._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (forall (j : Nat), LT.lt j (OfNat.ofNat 18) → Eq (SqCover.rowOK SqCover.T39 (OfNat.ofNat 1100) j) Bool.true))
+    Bool.true
+
+axiom SqCover.row39_0._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 0)) Bool.true)) Bool.true
+
+axiom SqCover.row39_1._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 1)) Bool.true)) Bool.true
+
+axiom SqCover.row39_2._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 2)) Bool.true)) Bool.true
+
+axiom SqCover.row39_3._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 3)) Bool.true)) Bool.true
+
+axiom SqCover.row39_4._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 4)) Bool.true)) Bool.true
+
+axiom SqCover.row39_5._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 5)) Bool.true)) Bool.true
+
+axiom SqCover.row39_6._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 6)) Bool.true)) Bool.true
+
+axiom SqCover.row39_7._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 7)) Bool.true)) Bool.true
+
+axiom SqCover.row39_8._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 8)) Bool.true)) Bool.true
+
+axiom SqCover.row39_9._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 9)) Bool.true)) Bool.true
+
+axiom SqCover.row39_10._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 10)) Bool.true)) Bool.true
+
+axiom SqCover.row39_11._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 11)) Bool.true)) Bool.true
+
+axiom SqCover.row39_12._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 12)) Bool.true)) Bool.true
+
+axiom SqCover.row39_13._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 13)) Bool.true)) Bool.true
+
+axiom SqCover.row39_14._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 14)) Bool.true)) Bool.true
+
+axiom SqCover.row39_15._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 15)) Bool.true)) Bool.true
+
+axiom SqCover.row39_16._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 16)) Bool.true)) Bool.true
+
+axiom SqCover.row39_17._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 17)) Bool.true)) Bool.true
+
+axiom SqCover.row39_18._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 18)) Bool.true)) Bool.true
+
+axiom SqCover.row39_19._native.native_decide.ax_1_1 :
+  Eq
+    (Decidable.decide
+      (Eq
+        (SqCover.checkRow SqCover.T39 (SqCover.ruleP (OfNat.ofNat 18) (OfNat.ofNat 15252)) (OfNat.ofNat 200)
+          (OfNat.ofNat 19)) Bool.true)) Bool.true
+
+Checked 39752 declarations with no errors
