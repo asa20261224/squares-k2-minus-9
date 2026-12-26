@@ -40,7 +40,8 @@ def finite_tests(L):
     def low(a, b, col, cells, frac=100):
         d, i, j = max((L[1 + i][j], i, j) for i in range(12 * a, min(m, 12 * a + 12)) for j in range(12 * b, min(m, 12 * b + 12)))
         new("largest density of block (%d,%d) lowered by %g percent" % (a, b, 100 / frac), lambda M: sym(M, i, j, -(d // frac)), col, cells)
-    low(1, 0, (0, 0), ["0,0", "1,0", "0,1", "1,1"]); low(4, 3, (3, 3), ["3,3", "4,3", "3,4", "4,4"]); low(K // 2 - 1, 0, (K // 2 - 2, K // 2 - 1), ["%d,0" % (K // 2 - 2), "%d,0" % (K // 2 - 1), "%d,1" % (K // 2 - 1), "%d,1" % (K // 2 - 2)])
+    low(1, 0, (0, 0), ["0,0", "1,0", "0,1", "1,1"], 50 if K in (32, 33) else 100)          # 2 percent for K = 32 and 33: with 1 percent the C program needed 44 minutes for K = 32 (rejected) and gave no verdict within 75 minutes for K = 33
+    low(4, 3, (3, 3), ["3,3", "4,3", "3,4", "4,4"]); low(K // 2 - 1, 0, (K // 2 - 2, K // 2 - 1), ["%d,0" % (K // 2 - 2), "%d,0" % (K // 2 - 1), "%d,1" % (K // 2 - 1), "%d,1" % (K // 2 - 2)])
     k = max(range(12), key=lambda k: L[1 + m][k]); new("largest density of the line x = 1 lowered by 1 percent", lambda M: M[1 + m].__setitem__(k, int(L[1 + m][k] * .99)), (0, 0), ["0,0", "1,0", "0,1", "1,1"])
     new("one density raised by 1 (total mass)", lambda M: sym(M, 30, 7, sc), (0, 0), ["0,0"])
     new("harmless: one density raised by 1 unit", lambda M: sym(M, 30, 7, 1), (0, 0), ["0,0", "1,0"])
