@@ -1,4 +1,4 @@
-# s(k² − 9) = k for every integer k ≥ 34: certificates and proof
+# s(k² − 9) = k for every integer k ≥ 32: certificates and proof
 
 **Status.** Computer-assisted and not peer reviewed. The certificates of section 3 have been checked in two ways:
 
@@ -11,9 +11,9 @@ The two use the same certificates and symmetries, but different coordinates and 
 
 For a positive integer $`n`$ let $`s(n)`$ be the side of the smallest square that contains $`n`$ unit squares with disjoint interiors. The unit squares may be rotated.
 
-**Theorem (computer-assisted).** $`s(k^2-9)=k`$ for every integer $`k\ge 34`$.
+**Theorem (computer-assisted).** $`s(k^2-9)=k`$ for every integer $`k\ge 32`$.
 
-Since $`s`$ is non-decreasing and $`s(k^2)\le k`$, it follows that $`s(n)=k`$ whenever $`k\ge 34`$ and $`k^2-9\le n\le k^2`$. The first case is s(1147) = 34.
+Since $`s`$ is non-decreasing and $`s(k^2)\le k`$, it follows that $`s(n)=k`$ whenever $`k\ge 32`$ and $`k^2-9\le n\le k^2`$. The first case is s(1015) = 32.
 
 ## 2. The covering argument
 
@@ -25,7 +25,7 @@ This lemma is formally verified: in Lean for the measures used here (`lean/SqCov
 
 *Proof.* Suppose that $`N`$ unit squares with disjoint interiors lie in a square of side $`S\lt K`$. Choose $`\lambda`$ with $`1\lt\lambda\lt K/S`$, enlarge the packing by the factor $`\lambda`$ and translate it into $`C_K`$. Inside each enlarged square take the concentric closed unit square with the same direction. It lies in the interior of the enlarged square, so these $`N`$ closed unit squares $`Q_1,\dots,Q_N`$ are pairwise disjoint subsets of $`C_K`$. Hence $`N\le\sum\mu(Q_i)\le\mu(C_K)\lt N`$, a contradiction. ∎
 
-The $`K\times K`$ grid gives $`s(K^2-9)\le K`$. So it is enough to give, for every $`K\ge 34`$, such a measure with total mass less than $`K^2-9`$.
+The $`K\times K`$ grid gives $`s(K^2-9)\le K`$. So it is enough to give, for every $`K\ge 32`$, such a measure with total mass less than $`K^2-9`$.
 
 ## 3. The certificates
 
@@ -40,13 +40,15 @@ All densities are non-negative integers divided by $`2^{20}`$. The measures are 
 
 | File in `certificates/` | K | K² − total mass |
 |---|---|---|
+| `cover_k32.txt` | 32 | 1358981608 / 150994944 = 9.000179555681… |
+| `cover_k33.txt` | 33 | 1359030188 / 150994944 = 9.000501288308… |
 | `cover_k34.txt` | 34 | 1359409648 / 150994944 = 9.003014352586… |
 | `cover_k35.txt` | 35 | 1359408148 / 150994944 = 9.003004418479… |
 | `cover_k36.txt` | 36 | 1359408504 / 150994944 = 9.003006776173… |
 | `cover_k37.txt` | 37 | 1359411744 / 150994944 = 9.003028233846… |
 | `cover_c9.txt` | every K ≥ 38 | 1359407904 / 150994944 = 9.003002802530… |
 
-By symmetry it is enough to check squares $`Q`$ whose centre lies in the lower-left quarter and whose tilt lies between 0° and 45°. For the single values $`K=34,35,36,37`$ this is done for the whole quarter (section 5).
+By symmetry it is enough to check squares $`Q`$ whose centre lies in the lower-left quarter and whose tilt lies between 0° and 45°. For the single values $`K=32,33,34,35,36,37`$ this is done for the whole quarter (section 5).
 
 ### 3.2 One certificate for every K ≥ 38
 
@@ -323,6 +325,8 @@ The program subtracts 16384 ticks. The integrals $`J_i`$ are computed with dista
 
 | Certificate | Bounds computed | Boxes accepted | Wall time | Result |
 |---|---|---|---|---|
+| k = 32 | 2,502,377,950 | 1,138,422,389 | 3,612 s | no open box |
+| k = 33 | 2,314,260,669 | 1,051,084,939 | 5,366 s | no open box |
 | k = 34 | 2,323,592,213 | 1,056,442,377 | 1,119 s | no open box |
 | k = 35 | 2,441,679,478 | 1,110,971,737 | 4,090 s | no open box |
 | k = 36 | 2,568,798,849 | 1,170,770,378 | 3,607 s | no open box |
@@ -331,20 +335,26 @@ The program subtracts 16384 ticks. The integrals $`J_i`$ are computed with dista
 
 The times are wall times. Other computations ran on the same machines, so they are only a rough guide.
 
-The runs for k = 35, 36 and 37 were made with an earlier version of the program. The versions differ only in the edge lemma, which single values of K do not use. For k = 34 both versions were run; they computed the same number of bounds and accepted the same number of boxes.
-
 The masses, the symmetries, the row equalities (1) and the hypotheses (C1)–(C4) of Lemma 2 are checked in the same program, also with integers. The logs are in `exact/logs/`.
 
 ### 6.2 Tests
 
-- **Bounds against exact values** (`exact/test_exact.py`). For the five certificates together, 25,000 random boxes of all sizes and 25,033 boxes taken from the accepted ones were tested. In each box $`\mu(Q)`$ was computed at five positions, corners included, in rational arithmetic and by a different method (clipping the square to every cell). No bound exceeded an exact value. The bounds stayed at least 16,388 ticks below the exact values, that is by the subtracted allowance.
+- **Bounds against exact values** (`exact/test_exact.py`). For the seven certificates together, 35,000 random boxes of all sizes and 35,042 boxes taken from the accepted ones were tested. In each box $`\mu(Q)`$ was computed at five positions, corners included, in rational arithmetic and by a different method (clipping the square to every cell). No bound exceeded an exact value. The bounds stayed at least 16,388 ticks below the exact values, that is by the subtracted allowance.
 - **The region of Lemma 2.** For 5,000 random squares in this region the exact value of $`\mu(Q)`$ was at least 1.
 - **Damaged certificates** (`exact/tamper.py`). The program rejected all damaged copies: 15 of `cover_c9.txt` and 10 of `cover_k34.txt`. The changes are of all kinds, from a missing line or a broken symmetry to a single density that is lowered by 1 percent. One more change gave no verdict within 25 minutes and is not in the list: the largest density of block (5,4) of `cover_k34.txt`, lowered by 1 percent.
-- **Two checkers, same verdict.** The C program and the Lean checker, compiled as a program, were run on 34 changed certificates (`exact/agree.py`, `lean/Agree.lean`), some for each of the five files. They gave the same verdict in all cases: 29 were rejected, and 5 harmless changes were accepted.
+- **Two checkers, same verdict.** The C program and the Lean checker, compiled as a program, were run on 46 changed certificates (`exact/agree.py`, `lean/Agree.lean`), some for each of the seven files. They gave the same verdict in all cases: 39 were rejected, and 7 harmless changes were accepted. One change was made larger for K = 32 and K = 33 (2 percent instead of 1): with 1 percent the C program needed 44 minutes for K = 32, where both programs rejected it as well, and gave no verdict within 75 minutes for K = 33.
 
 ### 6.3 How the certificates were found
 
 The certificates come from linear programs: minimize the total mass subject to $`\mu(Q)\ge1`$ for a finite list of squares, search for squares that violate the condition, add them, and repeat. The matrix has a band structure, and an interior-point method written for it solves the programs with up to about 28,000 unknowns and several hundred thousand squares. The last step is a quadratic program. It changes the densities as little as possible, so that every known square has a small margin while the mass stays below $`K^2-9`$. Then the densities are rounded to multiples of $`2^{-20}`$. None of this has to be trusted, because sections 4 to 7 check the rounded tables completely.
+
+**How far the method reaches.** The table gives upper bounds for $`K^2`$ − total mass over all measures with cells of side 1/12 and lines, without any margin. They come from dual solutions of the linear program, in double precision, rounded up. For $`K\le16`$ the value of the linear program for the squares found is within 0.005 of the bound, and no square found violates its condition by more than $`10^{-3}`$.
+
+| K | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 16 | 24 | 31 | 32 | 33 | 34 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bound | 3.645 | 4.198 | 4.662 | 5.061 | 5.405 | 5.713 | 5.992 | 6.251 | 7.273 | 8.353 | 8.974 | 9.045 | 9.117 | 9.192 |
+
+So $`K=32`$ is the smallest side that this mesh allows for nine squares. Finer cells help a little: for $`K=11`$ the bound is 5.881, 6.251, 6.372 and 6.437 with cells of side 1/6, 1/12, 1/18 and 1/24.
 
 ## 7. Formal proof in Lean 4
 
@@ -353,7 +363,7 @@ The certificates come from linear programs: minimize the total mass subject to $
 The directory `lean/` contains a proof of the whole theorem in Lean 4.37.1 with Mathlib v4.37.1. The main statement is
 
 ```lean
-theorem main (k : ℕ) (hk : 34 ≤ k) : IsLeast {L : ℝ | Packs (k ^ 2 - 9) L} k
+theorem main (k : ℕ) (hk : 32 ≤ k) : IsLeast {L : ℝ | Packs (k ^ 2 - 9) L} k
 ```
 
 `Packs n L` says that $`n`$ unit squares with disjoint interiors, each with its own centre and angle, lie in $`[0,L]^2`$. A second theorem (`main_range`) gives the same for every $`n`$ with $`k^2-9\le n\le k^2`$.
@@ -363,18 +373,20 @@ theorem main (k : ℕ) (hk : 34 ≤ k) : IsLeast {L : ℝ | Packs (k ^ 2 - 9) L}
 There is no `sorry` and no axiom of our own. The proof has two layers.
 
 - *The mathematics.* `isLeast_of_tests` (one side $`K`$) and `isLeast_large` (all $`K\ge2L+2`$ for a pattern with $`L`$ rows of unit cells along the walls) say: if finitely many tests of a table return `true`, then the smallest side is $`K`$. Lean's kernel checks these theorems. They depend on Lean's three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). They contain Lemma 1, the symmetries, the bounds, the branch and bound search, the region without slack, the passage to every $`K`$ and the total masses. A second type checker, [nanoda](https://github.com/ammkrn/nanoda_lib), has confirmed the two theorems together with everything that they use from Mathlib (39,040 declarations).
-- *The computations.* That the tests return `true` is established by `native_decide`: Lean compiles the test, runs it and accepts the result as an axiom. There are 116 such axioms, listed in `lean/axioms.txt`. For them the Lean compiler, the C compiler that comes with Lean, the GMP library and the computer are trusted in addition to the kernel. Lean's kernel alone has not checked the computations.
+- *The computations.* That the tests return `true` is established by `native_decide`: Lean compiles the test, runs it and accepts the result as an axiom. There are 158 such axioms, listed in `lean/axioms.txt`. For them the Lean compiler, the C compiler that comes with Lean, the GMP library and the computer are trusted in addition to the kernel. Lean's kernel alone has not checked the computations.
 
 The certificates are not trusted and do not occur in the theorem.
 
 | Case | Searches | Time of the searches, added up |
 |---|---|---|
+| k = 32 | 17 | 6.1 h |
+| k = 33 | 17 | 6.8 h |
 | k = 34 | 18 | 7.3 h |
 | k = 35 | 18 | 7.2 h |
 | k = 36 | 19 | 8.1 h |
 | k = 37 | 19 | 7.5 h |
 | every k ≥ 38 | 20 | 9.1 h |
-| all | 94 | 39.3 h |
+| all | 128 | 52.1 h |
 
 The times are those that Lake printed. Up to six searches ran at the same time on four cores, so a single search on a free core is faster (about 20 minutes).
 
@@ -395,18 +407,18 @@ In the proof for k² − 8 the number of rows of the pattern was fixed (12, for 
 - No peer review. No human has checked the proofs or the programs line by line.
 - The Lean proof trusts compiled code for the finite computations (7.2). A proof that Lean's kernel checks completely would have to run the same searches inside the kernel. This has not been tried.
 - The Lean proof and the C program have the same author (Claude) and use the same certificates. An error in the certificates would not matter, because both check them completely.
-- For $`k\lt34`$ nothing is claimed about $`k^2-9`$. The bound $`k\ge34`$ is not a limit of the method: with the same cells the linear program for $`k=33`$ still reaches about 9.10.
+- For $`k\lt32`$ nothing is claimed about $`k^2-9`$. With these cells and lines the method ends here for nine squares: for $`k=31`$ the linear program gives $`K^2`$ − total mass < 8.98 even without any margin (its dual solution, in double precision). A smaller $`k`$ needs finer cells or another idea.
 
 ## 9. Relation to earlier results
 
 - **Eight and fewer deletions.** $`s(k^2-8)=k`$ is known for every $`k\ge16`$: Vachharajani ($`k=16`$, [#1444](https://github.com/jlevy/squares/issues/1444)), Karakuş ($`k=17`$ to $`21`$, [#1447](https://github.com/jlevy/squares/issues/1447) and [#1424](https://github.com/jlevy/squares/issues/1424)), de Winter ($`k=22`$, [#1416](https://github.com/jlevy/squares/issues/1416)), Tessera ($`k=23`$, [#1405](https://github.com/jlevy/squares/issues/1405)) and the proof that this one extends ($`k\ge24`$, [repository](https://github.com/asa20261224/squares-k2-minus-8), [#1399](https://github.com/jlevy/squares/issues/1399)). Karakuş states the combination in #1447.
-- **Nine deletions for large $`k`$.** On his [results page](https://github.com/Hakkush-07/square-packing/blob/main/results/square-packing.md) Karakuş gives an explicit bound: $`s(k^2-d)=k`$ whenever $`23^3d^8\le(2k)^3`$, and a direct argument for $`d=9`$ that starts at $`k=4030`$. The page describes the geometric and analytic steps as a paper proof, with parts in Lean and exact checks of the scalar bounds. The range $`34\le k\lt4030`$ is new to our knowledge. The proof here does not use these results.
+- **Nine deletions for large $`k`$.** On his [results page](https://github.com/Hakkush-07/square-packing/blob/main/results/square-packing.md) Karakuş gives an explicit bound: $`s(k^2-d)=k`$ whenever $`23^3d^8\le(2k)^3`$, and a direct argument for $`d=9`$ that starts at $`k=4030`$. The page describes the geometric and analytic steps as a paper proof, with parts in Lean and exact checks of the scalar bounds. The range $`32\le k\lt4030`$ is new to our knowledge. The proof here does not use these results.
 - **Growth.** Karakuş also proves that the largest $`c`$ with $`s(k^2-c)=k`$ grows like $`k^{3/8}`$ up to constant factors.
 - **The method.** Measures of this kind (area densities on cells and densities on lines, of period 1 away from the walls) were used by Vachharajani for $`k^2-7`$ and $`k\ge22`$ ([T-443](https://squaremath.org/result/t-443.html)) and by de Winter. The measures here were computed from scratch. No file of another author was used.
 
 ## 10. What is new compared with the proof for k² − 8
 
-- The theorem: nine squares can be removed instead of eight, from $`k=34`$ on.
+- The theorem: nine squares can be removed instead of eight, from $`k=32`$ on.
 - Larger tables: a pattern with 18 independent rows of unit cells instead of 12, and single certificates for sides up to 37 instead of 25.
 - A solver for these linear programs that needs little memory, and a repair step that brings every square above the threshold.
 - An exact checker for sides up to 45 and patterns with up to 40 rows, with a new error estimate (5.6).
