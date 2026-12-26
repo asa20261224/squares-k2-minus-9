@@ -1,7 +1,41 @@
-Build of 25 December 2026, Lean 4.37.1, Mathlib v4.37.1.
+Builds of 25 and 26 December 2026, Lean 4.37.1, Mathlib v4.37.1.
 The searches were built in several runs of `lake build` on two machines with the same toolchain (two cores of an Intel Xeon at 2.1 GHz; four cores of a desktop computer).
 The lines below are the lines of Lake for them. The compiled results were then put together, and `lake build` confirmed that every target is up to date.
 
+Built SqCover.K32.Row0 (246s)
+Built SqCover.K32.Row1 (774s)
+Built SqCover.K32.Row2 (902s)
+Built SqCover.K32.Row3 (1027s)
+Built SqCover.K32.Row4 (1059s)
+Built SqCover.K32.Row5 (1005s)
+Built SqCover.K32.Row6 (1095s)
+Built SqCover.K32.Row7 (1188s)
+Built SqCover.K32.Row8 (1345s)
+Built SqCover.K32.Row9 (1404s)
+Built SqCover.K32.Row10 (1461s)
+Built SqCover.K32.Row11 (1555s)
+Built SqCover.K32.Row12 (1668s)
+Built SqCover.K32.Row13 (1719s)
+Built SqCover.K32.Row14 (1748s)
+Built SqCover.K32.Row15 (1786s)
+Built SqCover.K32.Row16 (1832s)
+Built SqCover.K33.Row0 (390s)
+Built SqCover.K33.Row1 (839s)
+Built SqCover.K33.Row2 (986s)
+Built SqCover.K33.Row3 (1226s)
+Built SqCover.K33.Row4 (1314s)
+Built SqCover.K33.Row5 (1312s)
+Built SqCover.K33.Row6 (1288s)
+Built SqCover.K33.Row7 (1397s)
+Built SqCover.K33.Row8 (1552s)
+Built SqCover.K33.Row9 (1470s)
+Built SqCover.K33.Row10 (1543s)
+Built SqCover.K33.Row11 (1639s)
+Built SqCover.K33.Row12 (1755s)
+Built SqCover.K33.Row13 (1916s)
+Built SqCover.K33.Row14 (1834s)
+Built SqCover.K33.Row15 (1912s)
+Built SqCover.K33.Row16 (1960s)
 Built SqCover.K34.Row0 (394s)
 Built SqCover.K34.Row1 (735s)
 Built SqCover.K34.Row2 (981s)
@@ -99,4 +133,4 @@ Built SqCover.K39.Row19 (3556s)
 
 Final build:
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-All targets up-to-date (5847 jobs).
+All targets up-to-date (5927 jobs).

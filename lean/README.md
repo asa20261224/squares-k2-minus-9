@@ -1,16 +1,16 @@
-# Lean 4 proof of s(k² − 9) = k for every integer k ≥ 34
+# Lean 4 proof of s(k² − 9) = k for every integer k ≥ 32
 
 The main theorem is in `SqCover/Main.lean`:
 
 ```lean
-theorem main (k : ℕ) (hk : 34 ≤ k) : IsLeast {L : ℝ | Packs (k ^ 2 - 9) L} k
+theorem main (k : ℕ) (hk : 32 ≤ k) : IsLeast {L : ℝ | Packs (k ^ 2 - 9) L} k
 ```
 
 `Packs n L` says that n unit squares, rotated in any way and with disjoint interiors, fit in the square [0, L]². So the theorem says: k² − 9 unit squares fit in a square of side k, and in no smaller one. The file also contains
 
 ```lean
-theorem main_range {k n : ℕ} (hk : 34 ≤ k) (h1 : k ^ 2 - 9 ≤ n) (h2 : n ≤ k ^ 2) : IsLeast {L : ℝ | Packs n L} k
-theorem side_eq    {k n : ℕ} (hk : 34 ≤ k) (h1 : k ^ 2 - 9 ≤ n) (h2 : n ≤ k ^ 2) : side n = k
+theorem main_range {k n : ℕ} (hk : 32 ≤ k) (h1 : k ^ 2 - 9 ≤ n) (h2 : n ≤ k ^ 2) : IsLeast {L : ℝ | Packs n L} k
+theorem side_eq    {k n : ℕ} (hk : 32 ≤ k) (h1 : k ^ 2 - 9 ≤ n) (h2 : n ≤ k ^ 2) : side n = k
 ```
 
 where `side n` is the infimum of all L with `Packs n L`.
@@ -28,7 +28,7 @@ Only the two definitions at the top of `SqCover/Packing.lean` (`unitSquare` and 
 
 Two theorems show where the border lies. `isLeast_of_tests` (`SqCover/Theorem.lean`, for one side K) and `isLeast_large` (`SqCover/LargeTheorem.lean`, for all K ≥ 2L + 2 and a pattern with L rows; here L = 18) say: if these finitely many tests return `true`, then the smallest side is K. Both use the three standard axioms only.
 
-A second type checker has confirmed the kernel's part. [nanoda](https://github.com/ammkrn/nanoda_lib) 0.4.31, written in Rust, checked `isLeast_of_tests` and `isLeast_large` together with everything that they use from Mathlib (39,040 declarations), with the three standard axioms only. With the 116 results of the computations as additional axioms it also checked `main`, `main_range` and `side_eq` (39,752 declarations). The configurations and the output are in `external/`. Both programs below came with the Lean 4.37.1 distribution used here:
+A second type checker has confirmed the kernel's part. [nanoda](https://github.com/ammkrn/nanoda_lib) 0.4.31, written in Rust, checked `isLeast_of_tests` and `isLeast_large` together with everything that they use from Mathlib (39,040 declarations), with the three standard axioms only. With the 158 results of the computations as additional axioms it also checked `main`, `main_range` and `side_eq` (39,848 declarations). The configurations and the output are in `external/`. Both programs below came with the Lean 4.37.1 distribution used here:
 
 ```
 lake env leanexport SqCover.LargeTheorem SqCover.Theorem -- SqCover.isLeast_large SqCover.isLeast_of_tests > conditional.export
@@ -51,12 +51,14 @@ lake env lean Axioms.lean
 
 | Case | Searches | Time of the searches, added up |
 |---|---|---|
+| k = 32 | 17 | 6.1 h |
+| k = 33 | 17 | 6.8 h |
 | k = 34 | 18 | 7.3 h |
 | k = 35 | 18 | 7.2 h |
 | k = 36 | 19 | 8.1 h |
 | k = 37 | 19 | 7.5 h |
 | every k ≥ 38 | 20 | 9.1 h |
-| all | 94 | 39.3 h |
+| all | 128 | 52.1 h |
 
 The times are those that Lake printed. Up to six searches ran at the same time on four cores, so a single search on a free core is faster (about 20 minutes).
 
@@ -87,7 +89,7 @@ The search is not a translation of the C program in `../exact/`. It uses other c
 | `SqCheck/Tables.lean` | builds the tables from the certificates; nothing here has to be proved, because the tests are applied to the finished tables |
 | `SqWall/` | the same for the pattern of all K ≥ 38 (table for K = 39), and the tests of the pattern |
 | `SqCover/` | the proofs |
-| `SqCover/K34/`, `SqCover/K35/`, `SqCover/K36/`, `SqCover/K37/`, `SqCover/K39/` | certificates, tests of the tables and searches, one file for each J, so that they can run in parallel |
+| `SqCover/K32/`, `SqCover/K33/`, `SqCover/K34/`, `SqCover/K35/`, `SqCover/K36/`, `SqCover/K37/`, `SqCover/K39/` | certificates, tests of the tables and searches, one file for each J, so that they can run in parallel |
 | `certificates/` | copies of the certificates |
 | `Agree.lean` | the checker as a program (`lake build agree`), for comparisons with the C program; no theorem uses it |
 | `Axioms.lean`, `axioms.txt` | list of the axioms, and a test that there are no others |
