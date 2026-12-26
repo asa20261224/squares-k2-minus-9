@@ -1,0 +1,8 @@
+cover_k32.txt
+  largest density of block (1,0) lowered by 2 percent                C: REJECTED Lean: REJECTED: search at 1,0            same verdict  (REJECTED: open box, 1 s)
+  largest density of block (4,3) lowered by 1 percent                C: REJECTED Lean: REJECTED: search at 4,3            same verdict  (REJECTED: open box, 74 s)
+  largest density of block (15,0) lowered by 1 percent               C: REJECTED Lean: REJECTED: search at 15,0           same verdict  (REJECTED: open box, 144 s)
+  largest density of the line x = 1 lowered by 1 percent             C: REJECTED Lean: REJECTED: search at 0,0            same verdict  (REJECTED: open box, 0 s)
+  one density raised by 1 (total mass)                               C: REJECTED Lean: REJECTED: total mass               same verdict  (total mass, 177 s)
+  harmless: one density raised by 1 unit                             C: ACCEPTED Lean: ACCEPTED                           same verdict  (ACCEPTED: columns 0 to 0 of the start blocks (test program, , 199 s)
+6 changed certificates, 5 rejected by the C program, same verdict in 6 cases
