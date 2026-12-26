@@ -1,0 +1,3 @@
+K = 5, 45095 families, total weight 20.000000019 (display only), needed 20
+cells 179524, accepted 89867, open 0, 3850 s
+PROVED: every measure on (0,5)^2 that gives at least 1 to every closed unit square has total mass >= 5^2 - 5 = 20

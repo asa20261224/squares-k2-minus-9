@@ -1,0 +1,8 @@
+packing_k10.txt: K = 10, c = 7, 53382 families, total weight 93.000001
+coverage at 2000 random points: largest 0.995653948, mean 0.869053, above 1: 0  (688 s)
+  REJECTED total weight below K^2 - c                                     REJECTED: total weight below K^2 - c
+  REJECTED one family moved over the wall                                 REJECTED: a square is not inside the open board
+  REJECTED one family without width                                       REJECTED: entry out of range
+  REJECTED weight of the heaviest family raised by 1/2                    REJECTED: open cell
+  REJECTED weight of the heaviest family away from the walls raised by 2  REJECTED: open cell
+all damaged packings were rejected

@@ -1,0 +1,3 @@
+K = 7, 7771 families, total weight 43.000000430 (display only), needed 43
+cells 1327858, accepted 664132, open 0, 412 s
+PROVED: every measure on (0,7)^2 that gives at least 1 to every closed unit square has total mass >= 7^2 - 6 = 43

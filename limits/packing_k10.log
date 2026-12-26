@@ -1,0 +1,3 @@
+K = 10, 53382 families, total weight 93.000000930 (display only), needed 93
+cells 4598496, accepted 2299658, open 0, 1373 s
+PROVED: every measure on (0,10)^2 that gives at least 1 to every closed unit square has total mass >= 10^2 - 7 = 93

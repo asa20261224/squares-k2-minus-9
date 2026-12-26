@@ -1,0 +1,3 @@
+K = 4, 19751 families, total weight 12.059367726 (display only), needed 12
+cells 256612, accepted 128374, open 0, 520 s
+PROVED: every measure on (0,4)^2 that gives at least 1 to every closed unit square has total mass >= 4^2 - 4 = 12
